@@ -1,0 +1,54 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// 1. SHORT-TERM MEMORY: Current Chat Context
+model Conversation {
+  id        String    @id @default(uuid())
+  createdAt DateTime  @default(now())
+  title     String?
+  messages  Message[]
+}
+
+model Message {
+  id             String       @id @default(uuid())
+  role           String       // "user", "assistant", or "system"
+  content        String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  conversationId String
+}
+
+// 2. LONG-TERM MEMORY: The "Digital Brain"
+model Memory {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  content   String   // The raw data (e.g., "Full email body" or "Slack thread")
+  source    String   // "slack", "gmail", or "voice"
+  metadata  String?  // SQLite doesn't support native JSON well, so we use String
+  
+  // For SQLite, we store vectors as a stringified array [0.12, 0.43, ...]
+  vector    String?  
+}
+
+// 3. EXTRACTED FACTS: For "Smarter Decisions"
+// This is where your AI saves "Insights" after listening
+model Fact {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  statement String   // e.g., "The client hates the color blue."
+  importance Int      @default(1) // 1-5 scale to help AI prioritize
+  category   String   // "preference", "deadline", "decision"
+}
+
+// 4. ACTIVITY LOGS: The Audit Trail
+model Activity {
+  id        String   @id @default(uuid())
+  timestamp DateTime @default(now())
+  text      String   // "Ingested 5 new emails"
+  sourceURL String?  
+}

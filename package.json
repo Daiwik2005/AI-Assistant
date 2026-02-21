@@ -1,0 +1,35 @@
+{
+  "name": "win",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "server": "npx tsx src/server.ts",
+    "webapp": "cd webapp && npm run dev",
+    "voice": ".venv\\Scripts\\python voice/assistant.py",
+    "dev": "npx concurrently \"npm run server\" \"npm run webapp\" \"npm run voice\"",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@prisma/client": "^6.19.2",
+    "@slack/bolt": "^4.6.0",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.3.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "googleapis": "^171.4.0",
+    "ollama": "^0.6.3",
+    "prisma": "^6.19.2",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

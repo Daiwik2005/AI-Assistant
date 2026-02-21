@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+@import "tailwindcss";
+
+:root {
+    font-family: 'Inter', system-ui, sans-serif;
+    color-scheme: dark;
+    background-color: #000000;
+    color: #ffffff;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #000000;
+    overflow: hidden;
+}
+
+/* Scrollbar styling */
+.scroll-hide::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scroll-hide::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scroll-hide::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.scroll-hide::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}

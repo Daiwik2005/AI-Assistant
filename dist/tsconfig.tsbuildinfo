@@ -1,0 +1,1 @@
+{"root":["../src/ai.ts","../src/consolidate.ts","../src/db.ts","../src/ingest.ts","../src/main.ts","../src/query_brain.ts","../src/reindex.ts","../src/server.ts","../src/test.ts","../src/verify_new.ts","../src/integrations/gmail.ts","../src/integrations/slack.ts","../src/services/extractor.ts"],"version":"5.9.3"}
